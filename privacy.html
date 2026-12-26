@@ -80,10 +80,13 @@
 
 <header class="topbar">
   <a class="brand" href="/"><img src="favicon.png" alt="SAMOT" /><b>SAMOT</b></a>
-  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a class="home" href="/" data-i18n="back">← Назад на главную</a>  <div style="display:flex;gap:6px;align-items:center">
-    <button type="button" class="lang-flag" data-lang="ru" title="Русский" style="width:32px;height:22px;border:1px solid #3a3f4a;background:none;cursor:pointer;padding:0;font-size:16px;line-height:1;border-radius:3px">🇷🇺</button>
-    <button type="button" class="lang-flag" data-lang="en" title="English" style="width:32px;height:22px;border:1px solid #3a3f4a;background:none;cursor:pointer;padding:0;font-size:16px;line-height:1;border-radius:3px">🇬🇧</button>
-  </div></div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a class="home" href="/" data-i18n="back">← Назад на главную</a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="lang-flag" data-lang="ru" data-no-i18n="1" style="background:transparent;border:none;color:#a89f8a;cursor:pointer;padding:4px 2px;font-size:12px;font-weight:700;letter-spacing:.04em">RU</button>
+      <span style="color:#3a3f4a;font-size:12px">/</span>
+      <button type="button" class="lang-flag" data-lang="en" data-no-i18n="1" style="background:transparent;border:none;color:#a89f8a;cursor:pointer;padding:4px 2px;font-size:12px;font-weight:700;letter-spacing:.04em">EN</button>
+    </div>
+  </div>
 </header>
 
 <main class="wrap">
@@ -183,13 +186,56 @@
 (function(){
   const D={en:{
     back:'← Back to home', eyebrow:'Legal document', title:'Privacy Policy', updated:'Last updated: April 12, 2026 — SAMOT',
-    h1:'1. Data operator',h2:'2. Data we process',h3:'3. Purposes',h4:'4. Legal basis',h5:'5. Data sharing',h6:'6. Retention',h7:'7. Your rights',h8:'8. How to delete your data',h9:'9. Security',h10:'10. Changes to this policy',h11:'11. Contacts'
+    toc1:'<b>1.</b> Data operator', toc2:'<b>2.</b> Data we process', toc3:'<b>3.</b> Purposes', toc4:'<b>4.</b> Legal basis', toc5:'<b>5.</b> Data sharing', toc6:'<b>6.</b> Retention', toc7:'<b>7.</b> Your rights', toc8:'<b>8.</b> How to delete your data', toc9:'<b>9.</b> Security', toc10:'<b>10.</b> Changes', toc11:'<b>11.</b> Contacts',
+    intro:'The SAMOT development team respects your privacy. This document explains what we collect, why, where and for how long we store it, and how you can manage your data. It applies to SAMOT Launcher and SAMOT Admin.',
+    h1:'1. Data operator', p1:'<b>Operator</b> — the SAMOT development team. Contact for all personal data questions: <a href="mailto:revacholfrend@gmail.com">revacholfrend@gmail.com</a> ("Support" → "Contact developer" in the launcher).',
+    h2:'2. Data we process',
+    d1:'<b>Account data.</b> Email and password — only in encrypted/hashed form (authentication via Supabase Auth). When signing in with Google — email and profile name from Google.',
+    d2:'<b>Device data.</b> Device identifier and type, OS name and version, app version.',
+    d3:'<b>Technical session data.</b> IP address, session and launch timestamps.',
+    d4:'<b>Usage data.</b> Installed projects, download and launch times, notifications, errors from reports and bans.',
+    d5:'<b>Support requests.</b> Text and context (client version, if you include it in a bug report).',
+    h3:'3. Purposes',
+    pu1:'Creating and operating your account, authentication.',
+    pu2:'Downloading, installing and updating games and their content in the launcher.',
+    pu3:'Delivering news and developer notifications about projects.',
+    pu4:'Security: protection against abuse, bans and violation prevention.',
+    pu5:'Handling bug reports and support requests.',
+    pu6:'Aggregated analytics (without identifying a specific user).',
+    pu7:'Compliance with legal requirements.',
+    h4:'4. Legal basis',
+    l1:'<b>Your consent</b> — when registering you accept the User Agreement and consent to personal data processing.',
+    l2:'<b>Contract performance</b> (providing access to the service) — for the duration of SAMOT use.',
+    l3:'<b>Legitimate interests</b> — security, fraud and abuse prevention.',
+    h5:'5. Data sharing',
+    share_callout:'<b>We do not sell personal data and do not share it with advertisers.</b> Data may be shared only with our processors under data processing agreements (DPA): <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener">Supabase Inc.</a> (database, authentication, hosting — EU/US) and <b>Google</b> (if you sign in with "Sign in with Google").',
+    share_p:'We may also disclose data if required by law or a lawful request from an authorized authority.',
+    h6:'6. Retention',
+    r1:'<b>Account data</b> — while the account is active, plus up to 90 days after deletion for recovery and audit.',
+    r2:'<b>Session and event data</b> — aggregated and anonymized for 12 months; detailed logs — up to 24 months for security purposes.',
+    r3:'<b>Bug reports and requests</b> — up to 24 months from resolution.',
+    r4:'<b>Local log data</b> — in accordance with legal requirements and applicable retention periods.',
+    h7:'7. Your rights',
+    ri1:'Access and correct your data.',
+    ri2:'Withdraw consent (equivalent to account deletion).',
+    ri3:'Request restriction or cessation of processing.',
+    ri4:'Lodge a complaint with a data protection authority.',
+    h8:'8. How to delete your data',
+    del1:'<b>Easiest way:</b> Settings → "Delete my account and all data" → enter email to confirm. The account and related data will be deleted within 30 days.',
+    del2:'<b>Manually:</b> email <a href="mailto:revacholfrend@gmail.com">revacholfrend@gmail.com</a> — deletion will be performed manually within the same period.',
+    h9:'9. Security',
+    sec1:'TLS in transit, password hashing (never plain text), access separation (RLS at database level), passwords stored only in hashed form, least-privilege access control. No system can guarantee 100% protection — use a unique password and, where possible, Google two-factor authentication.',
+    h10:'10. Changes to this policy',
+    ch1:'We may update this policy. We will publish the new version on this page and update the date. By continuing to use SAMOT after publication, you accept the updated policy.',
+    h11:'11. Contacts',
+    c1:'Questions about data and protection: <a href="mailto:revacholfrend@gmail.com">revacholfrend@gmail.com</a>',
+    foot_home:'Home'
   }};
   function detect(){const l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ru']; return l.some(x=>String(x).toLowerCase().startsWith('ru'))?'ru':'en';}
   function pref(){try{return localStorage.getItem('samot_site_lang')||'system';}catch{return 'system';}}
   function lang(){const p=pref(); return (p==='ru'||p==='en')?p:detect();}
   function apply(){const L=lang(); document.documentElement.lang=L;
-    document.querySelectorAll('.lang-flag').forEach(b=>{ b.style.outline=(b.dataset.lang===L)?'2px solid #d8b25c':'none'; b.style.opacity=(b.dataset.lang===L)?'1':'0.6'; });
+    document.querySelectorAll('.lang-flag').forEach(b=>{ b.style.color=(b.dataset.lang===L)?'#ece7d8':'#7a828f'; b.style.textDecoration=(b.dataset.lang===L)?'underline':'none'; b.style.textUnderlineOffset='4px'; });
     document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(!el.dataset.ru) el.dataset.ru=el.innerHTML; if(L==='en' && D.en[k]) el.innerHTML=D.en[k]; else el.innerHTML=el.dataset.ru;});
     // fallback: simple text replacements for common blocks
   }
