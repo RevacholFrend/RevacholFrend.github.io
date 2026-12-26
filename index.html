@@ -3,95 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAMOT - ???? ???. ???? ????. ???? ???????.</title>
-  <meta name="description" content="SAMOT - ?????????? ??????????? ??? ? ??: SAMOT Launcher ??? ???????, SAMOT Admin ??? ?????????????, SAMOT Packager ??? ?????? ??? ? ??? ?????. ??????-??????????, ???????? ? ???? ???, SHA-256-???????? ??????? ?????." />
+  <title>SAMOT — Твой мир. Твоя игра. Твой лаунчер.</title>
+  <meta name="description" content="SAMOT — экосистема дистрибуции игр и ПО: SAMOT Launcher для игроков, SAMOT Admin для разработчиков, SAMOT Packager для выпуска игр в два клика. Дельта-обновления, докачка с места обрыва, SHA-256-проверка каждого файла." />
   <meta name="google-site-verification" content="kIYG0ijsesOfuQOzFoZpax0GpHIKR_YiuLgTS_es8r8" />
   <link rel="icon" href="favicon.png" type="image/png" />
-  <meta property="og:title" content="SAMOT - ???? ???. ???? ????. ???? ???????." />
-  <meta property="og:description" content="SAMOT Launcher ? SAMOT Admin: ???? ?????????, ??????????????, ??????? ? ??????? ????? ? ????????." />
+  <meta property="og:title" content="SAMOT — Твой мир. Твоя игра. Твой лаунчер." />
+  <meta property="og:description" content="SAMOT Launcher и SAMOT Admin: один установщик, автообновления, новости и баннеры прямо в лаунчере." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://revacholfrend.github.io/" />
   <meta property="og:image" content="https://revacholfrend.github.io/emblem.jpg" />
   <style>
-    :root { --bg:#0c0e14; --bg-2:#10131b; --card:#141822; --border:#242a38; --text:#ece7d8; --text-dim:#a89f8a; --bone:#e8e2d0; --accent:#d8b25c; --accent-2:#b98a3d; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; }
-    body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,-apple-system,sans-serif; line-height:1.6; }
-    .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-    a { color:var(--accent); }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    header { position:sticky; top:0; z-index:20; background:rgba(12,14,20,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-    header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px; flex-wrap:wrap; }
-    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--bone); }
-    .brand img { width:40px; height:50px; object-fit:contain; }
-    .brand b { font-size:1.3rem; letter-spacing:.22em; font-weight:800; }
-    nav { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
-    nav a { color:var(--text-dim); text-decoration:none; font-size:.85rem; letter-spacing:.08em; }
-    nav a:hover { color:var(--bone); }
-    .cta-nav { padding:10px 16px; border:1px solid rgba(216,178,92,.6); color:var(--accent) !important; font-weight:700; }
-    .lang-select { background:#141822; color:#ece7d8; border:1px solid #242a38; padding:8px 10px; font:inherit; }
-    .hero { padding:74px 0 42px; border-bottom:1px solid var(--border); background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(216,178,92,.10) 0%, transparent 70%), linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%); text-align:center; }
-    .emblem { width:min(420px,86vw); height:auto; display:block; margin:0 auto 18px; filter:drop-shadow(0 12px 30px rgba(0,0,0,.6)); }
-    .hero h1 { font-size:clamp(2.6rem,8vw,4.4rem); letter-spacing:.28em; font-weight:800; color:var(--bone); margin-right:-.28em; line-height:1; }
-    .tagline { margin-top:18px; font-size:clamp(1rem,2.6vw,1.35rem); color:var(--text-dim); letter-spacing:.06em; }
-    .sub { margin:18px auto 0; max-width:700px; color:#cfc8b4; font-size:1rem; }
-    .cta-row { margin-top:28px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; font-size:.88rem; font-weight:700; letter-spacing:.08em; text-decoration:none; border:1px solid transparent; transition:transform .15s, background .15s, border-color .15s; cursor:pointer; }
-    .btn:hover { transform:translateY(-2px); }
-    .btn-primary { background:var(--accent); color:#1a1408; border-color:var(--accent); }
-    .btn-ghost { background:transparent; color:var(--bone); border-color:#5a5344; }
-    .hero-hint { margin-top:16px; font-size:.78rem; color:var(--text-dim); letter-spacing:.08em; }
-    section { padding:58px 0; border-bottom:1px solid var(--border); }
-    .eyebrow { color:var(--accent); font-size:.72rem; font-weight:800; letter-spacing:.26em; text-transform:uppercase; display:block; margin-bottom:10px; }
-    h2 { font-size:clamp(1.5rem,4.4vw,2.2rem); color:var(--bone); letter-spacing:.04em; margin-bottom:20px; line-height:1.2; }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:26px; }
-    .card { background:var(--card); border:1px solid var(--border); padding:24px; display:flex; flex-direction:column; }
-    .card h3 { color:var(--bone); font-size:1.08rem; letter-spacing:.04em; margin-bottom:8px; }
-    .card p { color:var(--text-dim); font-size:.9rem; flex:1; }
-    .card ul { margin:14px 0 0 18px; color:#c9c2ae; font-size:.84rem; }
-    .card li { margin:6px 0; }
-    .card-link { margin-top:18px; color:var(--accent); font-size:.8rem; font-weight:700; letter-spacing:.06em; text-decoration:none; align-self:flex-start; }
-    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:26px; }
-    .feature { padding:20px 0; border-top:1px solid #2a2f3b; }
-    .feature .num { color:var(--accent-2); font-size:.72rem; font-weight:800; letter-spacing:.2em; display:block; margin-bottom:6px; }
-    .feature b { color:var(--bone); display:block; margin-bottom:6px; font-size:.98rem; }
-    .feature p { color:var(--text-dim); font-size:.86rem; }
-    .soon { text-align:center; background:linear-gradient(180deg, #0f1218 0%, var(--bg) 100%); position:relative; overflow:hidden; }
-    .soon::before { content:''; position:absolute; inset:0; background:url('samot-phone-1440x2560.png') center/cover no-repeat; opacity:.35; filter:saturate(.2) brightness(.55); }
-    .soon::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(12,14,20,.72) 0%, rgba(12,14,20,.96) 80%); }
-    .soon-inner { position:relative; z-index:1; max-width:640px; margin:0 auto; }
-    .soon p { color:#cfc8b4; }
-    .dl { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .dl-item { background:var(--card); border:1px solid var(--border); padding:24px; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:8px; transition:border-color .15s, transform .15s; }
-    .dl-item:hover { border-color:var(--accent); transform:translateY(-3px); }
-    .dl-item b { color:var(--bone); letter-spacing:.05em; font-size:1.02rem; }
-    .dl-item span { color:var(--text-dim); font-size:.85rem; }
-    .dl-note { color:var(--accent); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; font-weight:800; }
-    .note { margin-top:18px; color:var(--text-dim); font-size:.82rem; text-align:center; }
-    footer { border-top:1px solid var(--border); padding:34px 0 46px; color:var(--text-dim); font-size:.85rem; }
-    footer .wrap { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:center; }
-    footer a { color:#c9c2ae; text-decoration:none; }
-    footer a:hover { color:var(--bone); }
-    .foot-brand { display:flex; align-items:center; gap:10px; color:var(--bone); font-weight:800; letter-spacing:.14em; }
-    .foot-brand img { width:30px; height:38px; }
-    @media (max-width:900px) { .cards,.features,.dl { grid-template-columns:1fr; } nav a:not(.cta-nav) { display:none; } .hero h1 { letter-spacing:.18em; } }
+    :root {
+      --bg: #0c0e14;
+      --bg-2: #10131b;
+      --card: #141822;
+      --border: #242a38;
+      --text: #ece7d8;
+      --text-dim: #a89f8a;
+      --bone: #e8e2d0;
+      --accent: #d8b25c;
+      --accent-2: #b98a3d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* ═══ HEADER ═══ */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(12, 14, 20, .82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--bone); }
+    .brand img { width: 42px; height: 54px; }
+    .brand b { font-size: 1.15rem; letter-spacing: .14em; font-weight: 800; }
+    nav { display: flex; gap: 20px; }
+    nav a { color: var(--text-dim); text-decoration: none; font-size: .88rem; letter-spacing: .04em; }
+    nav a:hover { color: var(--bone); }
+    nav a.cta-nav { color: #0c0e14; background: var(--bone); padding: 8px 16px; font-weight: 700; }
+    nav a.cta-nav:hover { background: #fff; color: #0c0e14; }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      text-align: center;
+      padding: 72px 0 84px;
+      background:
+        radial-gradient(1000px 600px at 50% -20%, #1a1720 0%, transparent 60%),
+        var(--bg);
+    }
+    .hero img.emblem { width: min(360px, 74vw); height: auto; filter: drop-shadow(0 20px 60px rgba(216,178,92,.18)); }
+    .hero h1 {
+      margin-top: 30px;
+      font-size: clamp(3rem, 9vw, 5.2rem);
+      letter-spacing: .3em;
+      font-weight: 900;
+      color: var(--bone);
+      line-height: 1;
+      text-indent: .3em;
+    }
+    .hero .tagline { margin-top: 14px; color: var(--text-dim); font-size: 1.1rem; letter-spacing: .08em; }
+    .hero .sub { margin: 26px auto 0; max-width: 620px; color: #c9c2ae; font-size: 1.02rem; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 30px; font-weight: 800; letter-spacing: .05em;
+      text-decoration: none; border: 1px solid var(--border);
+      transition: transform .15s, box-shadow .15s, background .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--bone); color: #0c0e14; border-color: var(--bone); box-shadow: 0 12px 40px rgba(232,226,208,.12); }
+    .btn-primary:hover { background: #fff; }
+    .btn-ghost { background: transparent; color: var(--bone); }
+    .btn-ghost:hover { border-color: var(--bone); }
+    .hero-hint { margin-top: 18px; color: var(--text-dim); font-size: .82rem; }
+
+    /* ═══ SECTIONS ═══ */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .eyebrow { color: var(--accent); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--bone); letter-spacing: .02em; margin: 10px 0 28px; font-weight: 800; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { color: var(--bone); font-size: 1.15rem; letter-spacing: .06em; }
+    .card p { color: var(--text-dim); font-size: .92rem; }
+    .card ul { list-style: none; margin: 4px 0 0; padding: 0; }
+    .card li { color: #c9c2ae; font-size: .9rem; padding: 3px 0 3px 18px; position: relative; }
+    .card li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+    .card a.card-link { margin-top: auto; padding-top: 12px; color: var(--accent); text-decoration: none; font-weight: 700; letter-spacing: .04em; font-size: .9rem; }
+    .card a.card-link:hover { text-decoration: underline; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .feature { background: var(--bg-2); padding: 26px 22px; }
+    .feature b { color: var(--bone); display: block; margin-bottom: 8px; letter-spacing: .03em; }
+    .feature p { color: var(--text-dim); font-size: .9rem; }
+    .feature .num { color: var(--accent); font-size: .72rem; letter-spacing: .2em; font-weight: 800; }
+
+    .soon {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 110px 24px;
+      border-top: 1px solid var(--border);
+      background: url('wallpaper.png') center/cover no-repeat;
+    }
+    .soon::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(12,14,20,.72) 0%, rgba(12,14,20,.96) 80%); }
+    .soon-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .soon h2 { font-size: clamp(1.5rem, 4.4vw, 2.2rem); }
+    .soon p { color: #cfc8b4; }
+
+    .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .dl-item {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 24px; text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color .15s, transform .15s;
+    }
+    .dl-item:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .dl-item b { color: var(--bone); letter-spacing: .05em; font-size: 1.02rem; }
+    .dl-item span { color: var(--text-dim); font-size: .85rem; }
+    .dl-item .dl-note { color: var(--accent); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+
+    .note { margin-top: 18px; color: var(--text-dim); font-size: .82rem; text-align: center; }
+
+    footer { border-top: 1px solid var(--border); padding: 34px 0 46px; color: var(--text-dim); font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
+    footer a { color: #c9c2ae; text-decoration: none; }
+    footer a:hover { color: var(--bone); }
+    .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--bone); font-weight: 800; letter-spacing: .14em; }
+    .foot-brand img { width: 30px; height: 38px; }
+
+    @media (max-width: 900px) {
+      .cards, .features, .dl { grid-template-columns: 1fr; }
+      nav { gap: 12px; }
+      nav a:not(.cta-nav) { display: none; }
+      .hero h1 { letter-spacing: .18em; }
+    }
   </style>
 </head>
 <body>
+
 <header>
   <div class="wrap">
     <a class="brand" href="/"><img src="embed-mark.png" alt="SAMOT" /><b>SAMOT</b></a>
     <nav>
-      <a href="#ecosystem" data-i18n="nav_eco">??????????</a>
-      <a href="#features" data-i18n="nav_features">???????????</a>
-      <a href="#games" data-i18n="nav_games">????</a>
-      <a href="#developers" data-i18n="nav_dev">?????????????</a>
-      <a class="cta-nav" href="#download" data-i18n="nav_download">???????</a>
-      <select id="lang-select" class="lang-select" aria-label="Language">
-        <option value="system">System</option>
-        <option value="ru">RU</option>
-        <option value="en">EN</option>
-      </select>
+      <a href="#ecosystem" data-i18n="nav_eco">Экосистема</a>
+      <a href="#features" data-i18n="nav_features">Возможности</a>
+      <a href="#games" data-i18n="nav_games">Игры</a>
+      <a href="#developers" data-i18n="nav_dev">Разработчикам</a>
+      <a class="cta-nav" href="#download" data-i18n="nav_download">Скачать</a>
+      <div class="lang-flags" style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="lang-flag" data-lang="ru" title="Русский" style="width:32px;height:22px;border:1px solid #3a3f4a;background:none;cursor:pointer;padding:0;font-size:16px;line-height:1;border-radius:3px">🇷🇺</button>
+        <button type="button" class="lang-flag" data-lang="en" title="English" style="width:32px;height:22px;border:1px solid #3a3f4a;background:none;cursor:pointer;padding:0;font-size:16px;line-height:1;border-radius:3px">🇬🇧</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -99,181 +175,180 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <img class="emblem" src="emblem.jpg" alt="SAMOT" />
+      <img class="emblem" src="emblem.jpg" alt="SAMOT — эмблема" />
       <h1>SAMOT</h1>
-      <p class="tagline" data-i18n="hero_tag">???? ???. ???? ????. ???? ???????.</p>
-      <p class="sub" data-i18n="hero_sub">?????????? ??????????? ??? ? ??. ???? ?????????? ? ???????, ???? ?????? ? ???????????, ??????? ????? ? ?????????????? ? SAMOT ?????? ??? ???.</p>
+      <p class="tagline">ТВОЙ МИР · ТВОЯ ИГРА · ТВОЙ ЛАУНЧЕР</p>
+      <p class="sub">Экосистема дистрибуции игр и ПО. Один установщик у игрока, один манифест у разработчика, никакой возни с обновлениями — SAMOT делает это сам.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#download" data-i18n="hero_cta1">??????? SAMOT Launcher</a>
-        <a class="btn btn-ghost" href="#developers" data-i18n="hero_cta2">? ??????????? ?</a>
+        <a class="btn btn-primary" href="#download" data-i18n="hero_cta1">Скачать SAMOT Launcher</a>
+        <a class="btn btn-ghost" href="#developers" data-i18n="hero_cta2">Я разработчик →</a>
       </div>
-      <p class="hero-hint" data-i18n="hero_hint">Windows 10 ? ????? ? ????????? ? ??????? ??? ?????? ?????</p>
+      <p class="hero-hint">Windows 10 и новее · бесплатно · исходный код открыт</p>
     </div>
   </div>
 
   <section id="ecosystem"><div class="wrap">
-    <span class="eyebrow" data-i18n="eco_eye">??? ???</span>
-    <h2 data-i18n="eco_h2">?????????? SAMOT</h2>
+    <span class="eyebrow">Что внутри</span>
+    <h2 data-i18n="eco_h2">Экосистема SAMOT</h2>
     <div class="cards">
       <div class="card">
         <h3>SAMOT Launcher</h3>
-        <p data-i18n="eco_l_p">???????? ?????? ??? ???????: ????????? ??? ? ???????? ? ????? ????, ??????? ????? ? ??????????, ??????? ??????? ?? ???????.</p>
+        <p>Домашний лаунчер для игроков: несколько игр и программ в одном окне, новости прямо в приложении, карусель баннеров на главной.</p>
         <ul>
-          <li data-i18n="eco_l_1">?????????????? ???? ? ????????? ???</li>
-          <li data-i18n="eco_l_2">??????? ? ??????? ????????</li>
-          <li data-i18n="eco_l_3">????????? ???????? ? ????? ????</li>
+          <li>Автообновление игры и клиента</li>
+          <li>Новости и баннеры проекта</li>
+          <li data-i18n="eco_l_3">Несколько проектов в одном окне</li>
         </ul>
-        <a class="card-link" href="https://github.com/RevacholFrend/samot-launcher" data-i18n="view_github">??????? ?? GitHub ?</a>
+        <a class="card-link" href="https://github.com/RevacholFrend/samot-launcher">Исходники на GitHub →</a>
       </div>
       <div class="card">
         <h3>SAMOT Admin</h3>
-        <p data-i18n="eco_a_p">?????? ????????????? ? ????????????: ??????? ? ????, ???????, ???????, ???, ?????????, ?????????? ?????????? ????? ??????.</p>
+        <p>Панель администратора и разработчика: проекты и роли, новости, баннеры, баны игроков, аналитика, публикация обновлений клиента.</p>
         <ul>
-          <li data-i18n="eco_a_1">??? ?????????? ????? SQL ? ????</li>
-          <li data-i18n="eco_a_2">?????????? ?????????? ????? ??????</li>
-          <li data-i18n="eco_a_3">????????? ??????? ? ???????? CSV</li>
+          <li>Всё управление без SQL и кода</li>
+          <li>Публикация обновления клиента для всех</li>
+          <li>Аналитика устройств и выгрузка CSV</li>
         </ul>
-        <a class="card-link" href="https://github.com/RevacholFrend/samot-admin" data-i18n="view_github">??????? ?? GitHub ?</a>
+        <a class="card-link" href="https://github.com/RevacholFrend/samot-admin">Исходники на GitHub →</a>
       </div>
       <div class="card">
         <h3>SAMOT Packager</h3>
-        <p data-i18n="eco_p_p">??????? ??? ?????????????: ???????? ????? ????, ??????? ????? ? ???????? ? SHA-256, ???????? ????? ? ????????? ??? ? GitHub Release.</p>
+        <p>Утилита для разработчиков: выбирает папку игры, пакует файлы в паки с SHA-256, собирает манифест и инструкцию для GitHub Release.</p>
         <ul>
-          <li data-i18n="eco_p_1">??????? ?????? ???? ??? ?????</li>
-          <li data-i18n="eco_p_2">?????????????? ????? ????? (.exe)</li>
-          <li data-i18n="eco_p_3">??????????? .exe, ~72 ??</li>
+          <li>Релиз игры вместо часа возни</li>
+          <li>Автоопределение точки входа (.exe)</li>
+          <li>Портативный .exe, 72 МБ</li>
         </ul>
-        <a class="card-link" href="https://github.com/RevacholFrend/samot-tools/releases/tag/tools-v1.0.0" data-i18n="dl_packager">??????? Packager ?</a>
+        <a class="card-link" href="https://github.com/RevacholFrend/samot-tools/releases/tag/tools-v1.0.0" data-i18n="dl_packager">Скачать Packager →</a>
       </div>
     </div>
   </div></section>
 
   <section id="features"><div class="wrap">
-    <span class="eyebrow" data-i18n="why_eye">?????? SAMOT</span>
-    <h2 data-i18n="why_h2">??????????? ??? ???????</h2>
+    <span class="eyebrow" data-i18n="why_eye">Почему SAMOT</span>
+    <h2>Доведено до ума</h2>
     <div class="features">
-      <div class="feature"><span class="num">01</span><b data-i18n="f1_t">??????-??????????</b><p data-i18n="f1_p">??????????? ?????? ?????????? ????? ? ????? ?????? ???????? SHA-256. ????? ????? ????? ??? ????????? ???? ??????????.</p></div>
-      <div class="feature"><span class="num">02</span><b data-i18n="f2_t">???????? ? ???? ???</b><p data-i18n="f2_p">??????? ????????: ????????? ???????? ? ??????? ? ???????? ???????????? ? ???? ?? ?????, ? ?? ? ????.</p></div>
-      <div class="feature"><span class="num">03</span><b data-i18n="f3_t">???????? ???????????</b><p data-i18n="f3_p">???? ?????? ????????? ?? SHA-256; ???????????? ? ?????? ????? ???????????? ?????????????, ???????.</p></div>
-      <div class="feature"><span class="num">04</span><b data-i18n="f4_t">??????? ??????</b><p data-i18n="f4_p">?????????, ?????? ? ??????? ????? ? ???????? ? ?????? ?????? ? ???????? ??? ?? ??????? ????.</p></div>
-      <div class="feature"><span class="num">05</span><b data-i18n="f5_t">???? ?????? ? ????? ???</b><p data-i18n="f5_p">SAMOT Launcher ????????? ??? ???? ??????? ?? ????? ??????????: ??????????? ? ?????????, ? ??????? ???????? ? ???????.</p></div>
-      <div class="feature"><span class="num">06</span><b data-i18n="f6_t">????????????</b><p data-i18n="f6_p">???????? ???, ???????? ? ?????? ????? ? ? ??????? ?? ???????????. ???????, ???, ?????? ? ???? ????????????.</p></div>
+      <div class="feature"><span class="num">01</span><b>Дельта-обновления</b><p>Скачиваются только изменённые файлы — паки и послойная проверка SHA-256. Новая версия игры без перекачки всей библиотеки.</p></div>
+      <div class="feature"><span class="num">02</span><b>Докачка с места обрыва</b><p>Оборвалась связь или перезапустился лаунчер — загрузка продолжается с того же байта, а не с нуля.</p></div>
+      <div class="feature"><span class="num">03</span><b>Проверка целостности</b><p>Каждый файл сверяется по SHA-256; отсутствующие и битые перекачиваются автоматически, точечно.</p></div>
+      <div class="feature"><span class="num">04</span><b>Новости внутри</b><p>Патчноты, анонсы и баннеры прямо в лаунчере — игрок узнаёт о событии без внешних соцсетей.</p></div>
+      <div class="feature"><span class="num">05</span><b>Одно окно — много игр</b><p>SAMOT Launcher открывает все ваши проекты из одной библиотеки: переключение в сайдбаре, у каждого свой прогресс и запуск.</p></div>
+      <div class="feature"><span class="num">06</span><b>Открытый код</b><p>Клиент, админка и база схемы — в открытых репозиториях. Никакой магии: видно, что и куда отправляется.</p></div>
     </div>
   </div></section>
 
   <section class="soon" id="games"><div class="wrap soon-inner">
-    <span class="eyebrow" data-i18n="games_eye">???? ? SAMOT</span>
-    <h2 data-i18n="games_h2">???? ??????????? ????</h2>
-    <p data-i18n="games_p">?? ?????? SAMOT ?? ?????? ??? ??????. ????? ???? ???????? ??????????? ???? ? ?? ????? ????? ????????? ?????????? ????? SAMOT Launcher, ? ?????????? ?????? ????.</p>
-    <p style="margin-top:18px"><a class="btn btn-primary" href="mailto:rushgema@gmail.com?subject=SAMOT%20-%20?????????%20?%20??????" data-i18n="games_cta">????????? ? ??????</a></p>
+    <span class="eyebrow">Скоро в SAMOT</span>
+    <h2>Наши собственные игры</h2>
+    <p>Мы строим SAMOT не только как платформу. Внутри уже готовятся собственные игры — они будут распространяться через SAMOT Launcher, а обновления будут прилетать сами.</p>
+    <p style="margin-top:18px"><a class="btn btn-primary" href="mailto:rushgema@gmail.com?subject=SAMOT%20—%20уведомить%20о%20релизе">Уведомить о релизе</a></p>
   </div></section>
 
   <section id="developers"><div class="wrap">
-    <span class="eyebrow" data-i18n="dev_eye">?????????????</span>
-    <h2 data-i18n="dev_h2">??? ???? ???? ? SAMOT ? ??? ????</h2>
+    <span class="eyebrow" data-i18n="dev_eye">Разработчикам</span>
+    <h2>Ваша игра внутри SAMOT — за пару вечеров</h2>
     <div class="cards">
       <div class="card">
-        <h3 data-i18n="dev1_t">1. ??????? ????</h3>
-        <p data-i18n="dev1_p">?????? <b>SAMOT Packager</b> ? ?????? ????? ???? ? ???????? ??????. ????? <code>game-dist</code> ? ???????? ? ?????? ??????.</p>
+        <h3>1. Соберите игру</h3>
+        <p>Скачайте <b>SAMOT Packager</b> → выберите папку игры → «Собрать релиз». Папка <code>game-dist</code> с паками и манифестом готова.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="dev2_t">2. ?????? ?? GitHub</h3>
-        <p data-i18n="dev2_p">??????? ?????????? <code>game-dist</code> ? ?????? ? ????? <code>vX.Y.Z</code> ? ??? ????????? ? ????? ????????? ???????????.</p>
+        <h3>2. Залейте на GitHub</h3>
+        <p>Прикрепите содержимое <code>game-dist</code> к релизу с тегом <code>vX.Y.Z</code> — игра окажется в вашем корпоративном репозитории.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="dev3_t">3. ?????????? ??????</h3>
-        <p data-i18n="dev3_p">? ??????? ? ??? ???? ? ???????????: ???????????, ???, ?????? <code>manifest.json</code>. ?????? ?????? ???? ?? ??????.</p>
+        <h3>3. Укажите манифест</h3>
+        <p>В админке → «📦 Релиз и манифест»: владелец, репозиторий, тег, вставьте <code>manifest.json</code>. Игроки получат игру по кнопке.</p>
       </div>
     </div>
-    <p class="note" data-i18n="dev_note">?????????. ??? ????????? ??????. ??????????? ? ? <a href="https://github.com/RevacholFrend/samot-admin">???????????? SAMOT Admin</a>.</p>
+    <p style="margin-top:24px; text-align:center"><a class="btn btn-ghost" href="https://github.com/RevacholFrend/samot-admin">Открыть SAMOT Admin →</a></p>
   </div></section>
 
   <section id="download"><div class="wrap">
-    <span class="eyebrow" data-i18n="dl_eye">???????</span>
-    <h2 data-i18n="dl_h2">???????? SAMOT</h2>
+    <span class="eyebrow" data-i18n="dl_eye">Скачать</span>
+    <h2>SAMOT для Windows</h2>
     <div class="dl">
-      <a class="dl-item" href="https://github.com/RevacholFrend/samot-launcher/releases/latest">
-        <span class="dl-note" data-i18n="dl_for_players">??? ???????</span>
+      <a class="dl-item" href="https://github.com/RevacholFrend/samot-launcher/releases/latest/download/SAMOT-Launcher-Setup.exe">
+        <span class="dl-note" data-i18n="dl_for_players">Для игроков</span>
         <b>SAMOT Launcher</b>
-        <span data-i18n="dl_launcher_desc">?????????? ??? Windows ? ??????????????</span>
+        <span>Установщик клиента, 86 МБ.</span>
       </a>
-      <a class="dl-item" href="https://github.com/RevacholFrend/samot-admin/releases/latest">
-        <span class="dl-note" data-i18n="dl_for_devs">??? ?????????????</span>
+      <a class="dl-item" href="https://github.com/RevacholFrend/samot-admin/releases/latest/download/SAMOT-Admin-Setup.exe">
+        <span class="dl-note" data-i18n="dl_for_devs">Для разработчиков</span>
         <b>SAMOT Admin</b>
-        <span data-i18n="dl_admin_desc">?????? ?????????? ????????? ? ?????????</span>
+        <span>Панель администратора: проекты, новости, обновления. 87 МБ.</span>
       </a>
-      <a class="dl-item" href="https://github.com/RevacholFrend/samot-tools/releases/tag/tools-v1.0.0">
-        <span class="dl-note" data-i18n="dl_for_build">?????? ? ??????????</span>
+      <a class="dl-item" href="https://github.com/RevacholFrend/samot-tools/releases/latest/download/SAMOT-Packager.exe">
+        <span class="dl-note">Утилита</span>
         <b>SAMOT Packager</b>
-        <span data-i18n="dl_packager_desc">???????? ???? ? ???????? + ?????</span>
+        <span>Сборка релиза игры в один клик: паки + SHA-256 + манифест. 72 МБ, portable.</span>
       </a>
     </div>
-    <p class="note" data-i18n="dl_note">??? ??????????? ?????????. Windows 10+. ?????????? ???????? ? ??????? ???????? ????? ?????? ??????????.</p>
+    <p class="note">Установщики подписаны самоподписанным сертификатом SAMOT — при первом запуске Windows SmartScreen может показать предупреждение. Исходный код открыт: <a href="https://github.com/RevacholFrend/samot-launcher">samot-launcher</a> · <a href="https://github.com/RevacholFrend/samot-admin">samot-admin</a></p>
   </div></section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="foot-brand"><img src="embed-mark.png" alt="SAMOT" /><span>SAMOT</span></div>
-    <div>? <span id="y"></span> SAMOT</div>
-    <div><a href="https://github.com/RevacholFrend" data-i18n="foot_github">GitHub</a> ? <a href="https://discord.gg/fCw8rWq9bq" data-i18n="foot_discord">Discord</a> ? <a href="mailto:rushgema@gmail.com" data-i18n="foot_contact">?????????</a> ? <a href="privacy.html" data-i18n="foot_privacy">???????? ??????????????????</a></div>
+    <span class="foot-brand"><img src="embed-mark.png" alt="" />SAMOT</span>
+    <span>
+      <a href="https://github.com/RevacholFrend" data-i18n="foot_github">GitHub</a> ·
+      <a href="privacy.html" data-i18n="foot_privacy">Политика конфиденциальности</a> ·
+      <a href="mailto:rushgema@gmail.com">Связь с разработчиком</a>
+    </span>
   </div>
 </footer>
+
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
   (function(){
-    const D = {
-      en: {
-        nav_eco:'Ecosystem', nav_features:'Features', nav_games:'Games', nav_dev:'For developers', nav_download:'Download',
-        hero_tag:'Your world. Your game. Your launcher.',
-        hero_sub:'A game distribution ecosystem. One installer and launcher, one panel for developers, convenient communication with users ? SAMOT handles it all.',
-        hero_cta1:'Download SAMOT Launcher', hero_cta2:'I am a developer ?', hero_hint:'Windows 10+ ? free ? download with no extra steps',
-        eco_eye:'What is it', eco_h2:'The SAMOT ecosystem',
-        eco_l_p:'A beautiful client for players: several games and apps in one window, news right in the app, new release banners on the home screen.',
-        eco_l_1:'Auto-updates for itself and downloaded games', eco_l_2:'Project news and banners', eco_l_3:'Multiple projects in one window', view_github:'Open on GitHub ?',
-        eco_a_p:'An admin and developer panel: projects and roles, news, banners, bans, analytics, one-click update publishing.',
-        eco_a_1:'No SQL or database management needed', eco_a_2:'One-click update publishing', eco_a_3:'Player analytics and CSV export',
-        eco_p_p:'A developer utility: builds a game folder, calculates file hashes and a SHA-256 manifest, creates an archive and publishes it to a GitHub Release.',
-        eco_p_1:'Prepares a game build for release', eco_p_2:'Auto-detects entry point (.exe)', eco_p_3:'Portable .exe, ~72 MB', dl_packager:'Download Packager ?',
-        why_eye:'Why SAMOT', why_h2:'Features under the hood',
-        f1_t:'Delta updates', f1_p:'Only changed files are downloaded ? after the first SHA-256 check. New builds are delivered as precise updates, not full re-downloads.',
-        f2_t:'One-hash check', f2_p:'Fast verification: the manifest is compared with files ? download resumes from the same place, not from zero.',
-        f3_t:'Integrity verification', f3_p:'File hashes are checked by SHA-256; damaged and extra files are fixed automatically and precisely.',
-        f4_t:'News inside', f4_p:'Patch notes, announcements and banners right in the launcher ? players learn about events before launching the game.',
-        f5_t:'One client ? many games', f5_p:'SAMOT Launcher opens all your projects from one library: verified and indie, with a single account and profile.',
-        f6_t:'Transparency', f6_p:'Open code, clear and lightweight design ? unlike competitors. It is clear what is sent, where, and why.',
-        games_eye:'Games in SAMOT', games_h2:'Our own game',
-        games_p:'We are building SAMOT not only for others. Our own game will appear here too ? it will be free to install via SAMOT Launcher, and updates will arrive automatically.',
-        games_cta:'Notify me about release',
-        dev_eye:'For developers', dev_h2:'How to publish a game in SAMOT ? three steps',
-        dev1_t:'1. Build', dev1_p:'Download <b>SAMOT Packager</b> ? select the game folder ? ?Build release?. The <code>game-dist</code> folder and manifest with hashes are ready.',
-        dev2_t:'2. Upload to GitHub', dev2_p:'Attach the contents of <code>game-dist</code> to a release with tag <code>vX.Y.Z</code> ? free in any public repository.',
-        dev3_t:'3. Connect the project', dev3_p:'In admin panel ? ??? Game & updates?: set repository, tag, paste <code>manifest.json</code>. Players will see the build button.',
-        dev_note:'Free. No store moderation. Details in <a href="https://github.com/RevacholFrend/samot-admin">SAMOT Admin documentation</a>.',
-        dl_eye:'Download', dl_h2:'Download SAMOT', dl_for_players:'For players', dl_launcher_desc:'Windows installer ? auto-updates',
-        dl_for_devs:'For developers', dl_admin_desc:'Project and news management panel',
-        dl_for_build:'Build & publish', dl_packager_desc:'Package a game into manifest + archive',
-        dl_note:'All tools are free. Windows 10+. Launcher and admin updates arrive inside the apps.',
-        foot_github:'GitHub', foot_discord:'Discord', foot_contact:'Contact', foot_privacy:'Privacy policy'
-      }
-    };
+    const D = {en:{
+      nav_eco:'Ecosystem', nav_features:'Features', nav_games:'Games', nav_dev:'For developers', nav_download:'Download',
+      hero_tag:'Your world. Your game. Your launcher.',
+      hero_sub:'A game distribution ecosystem. One installer and launcher, one panel for developers, convenient communication with users — SAMOT handles it all.',
+      hero_cta1:'Download SAMOT Launcher', hero_cta2:'I am a developer →', hero_hint:'Windows 10+ · free · download with no extra steps',
+      eco_eye:'What is it', eco_h2:'The SAMOT ecosystem',
+      eco_l_p:'A beautiful client for players: several games and apps in one window, news right in the app, new release banners on the home screen.',
+      eco_l_1:'Auto-updates for itself and downloaded games', eco_l_2:'Project news and banners', eco_l_3:'Multiple projects in one window', view_github:'Open on GitHub →', view_github2:'Open on GitHub →',
+      eco_a_p:'An admin and developer panel: projects and roles, news, banners, bans, analytics, one-click update publishing.',
+      eco_a_1:'No SQL or database management needed', eco_a_2:'One-click update publishing', eco_a_3:'Player analytics and CSV export',
+      eco_p_p:'A developer utility: builds a game folder, calculates file hashes and a SHA-256 manifest, creates an archive and publishes it to a GitHub Release.',
+      eco_p_1:'Prepares a game build for release', eco_p_2:'Auto-detects entry point (.exe)', eco_p_3:'Portable .exe, ~72 MB', dl_packager:'Download Packager →',
+      why_eye:'Why SAMOT', why_h2:'Features under the hood',
+      f1_t:'Delta updates', f1_p:'Only changed files are downloaded — after the first SHA-256 check. New builds are delivered as precise updates, not full re-downloads.',
+      f2_t:'One-hash check', f2_p:'Fast verification: the manifest is compared with files — download resumes from the same place, not from zero.',
+      f3_t:'Integrity verification', f3_p:'File hashes are checked by SHA-256; damaged and extra files are fixed automatically and precisely.',
+      f4_t:'News inside', f4_p:'Patch notes, announcements and banners right in the launcher — players learn about events before launching the game.',
+      f5_t:'One client — many games', f5_p:'SAMOT Launcher opens all your projects from one library: verified and indie, with a single account and profile.',
+      f6_t:'Transparency', f6_p:'Open code, clear and lightweight design — unlike competitors. It is clear what is sent, where, and why.',
+      games_eye:'Games in SAMOT', games_h2:'Our own game',
+      games_p:'We are building SAMOT not only for others. Our own game will appear here too — it will be free to install via SAMOT Launcher, and updates will arrive automatically.',
+      games_cta:'Notify me about release',
+      dev_eye:'For developers', dev_h2:'How to publish a game in SAMOT — three steps',
+      dev1_t:'1. Build', dev1_p:'Download <b>SAMOT Packager</b> → select the game folder → “Build release”. The <code>game-dist</code> folder and manifest with hashes are ready.',
+      dev2_t:'2. Upload to GitHub', dev2_p:'Attach the contents of <code>game-dist</code> to a release with tag <code>vX.Y.Z</code> — free in any public repository.',
+      dev3_t:'3. Connect the project', dev3_p:'In admin panel → “🎮 Game & updates”: set repository, tag, paste <code>manifest.json</code>. Players will see the build button.',
+      dev_note:'Free. No store moderation. Details in <a href="https://github.com/RevacholFrend/samot-admin">SAMOT Admin documentation</a>.',
+      dl_eye:'Download', dl_h2:'Download SAMOT', dl_for_players:'For players', dl_launcher_desc:'Windows installer · auto-updates',
+      dl_for_devs:'For developers', dl_admin_desc:'Project and news management panel',
+      dl_for_build:'Build & publish', dl_packager_desc:'Package a game into manifest + archive',
+      dl_note:'All tools are free. Windows 10+. Launcher and admin updates arrive inside the apps.',
+      foot_github:'GitHub', foot_discord:'Discord', foot_contact:'Contact', foot_privacy:'Privacy policy'
+    }};
     function detect(){const l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ru']; return l.some(x=>String(x).toLowerCase().startsWith('ru'))?'ru':'en';}
     function pref(){try{return localStorage.getItem('samot_site_lang')||'system';}catch{return 'system';}}
     function lang(){const p=pref(); return (p==='ru'||p==='en')?p:detect();}
     function apply(){
       const L=lang(); document.documentElement.lang=L;
-      const sel=document.getElementById('lang-select'); if(sel) sel.value=pref();
-      document.querySelectorAll('[data-i18n]').forEach(el=>{
-        const k=el.dataset.i18n; const v=(L==='en' && D.en[k]) ? D.en[k] : null;
-        if(v!==null) el.innerHTML=v; else if(L==='ru' && el.dataset.ru) el.innerHTML=el.dataset.ru;
-      });
+      document.querySelectorAll('.lang-flag').forEach(b=>{ b.style.outline = (b.dataset.lang===L) ? '2px solid #d8b25c' : 'none'; b.style.opacity = (b.dataset.lang===L)?'1':'0.6'; });
+      document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(!el.dataset.ru) el.dataset.ru=el.innerHTML; if(L==='en' && D.en[k]) el.innerHTML=D.en[k]; else el.innerHTML=el.dataset.ru; });
     }
-    // store original RU
-    document.querySelectorAll('[data-i18n]').forEach(el=>{ el.dataset.ru = el.innerHTML; });
     window.__samotLang={apply,set(v){try{localStorage.setItem('samot_site_lang',v);}catch{} apply();}};
-    apply();
-    document.getElementById('lang-select')?.addEventListener('change',e=>window.__samotLang.set(e.target.value));
+    document.addEventListener('DOMContentLoaded',()=>{
+      apply();
+      document.querySelectorAll('.lang-flag').forEach(b=>b.addEventListener('click',()=>window.__samotLang.set(b.dataset.lang)));
+    });
   })();
 </script>
 </body>
