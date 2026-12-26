@@ -354,7 +354,7 @@
       // text-based swap
       const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
       const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(n=>{ const t=n.nodeValue; if(!t || !t.trim()) return; const tr=t.trim(); if(!n._orig) n._orig=tr; const orig=n._orig; for(const [ru,en] of pairs){ if(orig===ru){ n.nodeValue=t.replace(orig, L==='en'?en:ru); return; } if(orig===en){ n.nodeValue=t.replace(orig, L==='en'?en:ru); return; } } });
+      nodes.forEach(n=>{ const t=n.nodeValue; if(!t || !t.trim()) return; const tr=t.trim(); if(!n._orig) n._orig=tr; const orig=n._orig; for(const [ru,en] of pairs){ if(orig===ru||orig===en){ n.nodeValue = L==='en'?en:ru; return; } } });
       // also swap innerHTML for elements containing <b>/<code>
       document.querySelectorAll('[data-i18n], p, h3, a, span').forEach(el=>{
         for(const [ru,en] of pairs){ if(el.innerHTML.trim()===ru || el.innerHTML.trim()===en){ el.innerHTML = (L==='en'?en:ru); break; } }
