@@ -300,49 +300,64 @@
 </footer>
 
 
+
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
   (function(){
-    const D = {en:{
-      nav_eco:'Ecosystem', nav_features:'Features', nav_games:'Games', nav_dev:'For developers', nav_download:'Download',
-      hero_tag:'Your world. Your game. Your launcher.',
-      hero_sub:'A game distribution ecosystem. One installer and launcher, one panel for developers, convenient communication with users — SAMOT handles it all.',
-      hero_cta1:'Download SAMOT Launcher', hero_cta2:'I am a developer →', hero_hint:'Windows 10+ · free · download with no extra steps',
-      eco_eye:'What is it', eco_h2:'The SAMOT ecosystem',
-      eco_l_p:'A beautiful client for players: several games and apps in one window, news right in the app, new release banners on the home screen.',
-      eco_l_1:'Auto-updates for itself and downloaded games', eco_l_2:'Project news and banners', eco_l_3:'Multiple projects in one window', view_github:'Open on GitHub →', view_github2:'Open on GitHub →',
-      eco_a_p:'An admin and developer panel: projects and roles, news, banners, bans, analytics, one-click update publishing.',
-      eco_a_1:'No SQL or database management needed', eco_a_2:'One-click update publishing', eco_a_3:'Player analytics and CSV export',
-      eco_p_p:'A developer utility: builds a game folder, calculates file hashes and a SHA-256 manifest, creates an archive and publishes it to a GitHub Release.',
-      eco_p_1:'Prepares a game build for release', eco_p_2:'Auto-detects entry point (.exe)', eco_p_3:'Portable .exe, ~72 MB', dl_packager:'Download Packager →',
-      why_eye:'Why SAMOT', why_h2:'Features under the hood',
-      f1_t:'Delta updates', f1_p:'Only changed files are downloaded — after the first SHA-256 check. New builds are delivered as precise updates, not full re-downloads.',
-      f2_t:'One-hash check', f2_p:'Fast verification: the manifest is compared with files — download resumes from the same place, not from zero.',
-      f3_t:'Integrity verification', f3_p:'File hashes are checked by SHA-256; damaged and extra files are fixed automatically and precisely.',
-      f4_t:'News inside', f4_p:'Patch notes, announcements and banners right in the launcher — players learn about events before launching the game.',
-      f5_t:'One client — many games', f5_p:'SAMOT Launcher opens all your projects from one library: verified and indie, with a single account and profile.',
-      f6_t:'Transparency', f6_p:'Open code, clear and lightweight design — unlike competitors. It is clear what is sent, where, and why.',
-      games_eye:'Games in SAMOT', games_h2:'Our own game',
-      games_p:'We are building SAMOT not only for others. Our own game will appear here too — it will be free to install via SAMOT Launcher, and updates will arrive automatically.',
-      games_cta:'Notify me about release',
-      dev_eye:'For developers', dev_h2:'How to publish a game in SAMOT — three steps',
-      dev1_t:'1. Build', dev1_p:'Download <b>SAMOT Packager</b> → select the game folder → “Build release”. The <code>game-dist</code> folder and manifest with hashes are ready.',
-      dev2_t:'2. Upload to GitHub', dev2_p:'Attach the contents of <code>game-dist</code> to a release with tag <code>vX.Y.Z</code> — free in any public repository.',
-      dev3_t:'3. Connect the project', dev3_p:'In admin panel → “🎮 Game & updates”: set repository, tag, paste <code>manifest.json</code>. Players will see the build button.',
-      dev_note:'Free. No store moderation. Details in <a href="https://github.com/RevacholFrend/samot-admin">SAMOT Admin documentation</a>.',
-      dl_eye:'Download', dl_h2:'Download SAMOT', dl_for_players:'For players', dl_launcher_desc:'Windows installer · auto-updates',
-      dl_for_devs:'For developers', dl_admin_desc:'Project and news management panel',
-      dl_for_build:'Build & publish', dl_packager_desc:'Package a game into manifest + archive',
-      dl_note:'All tools are free. Windows 10+. Launcher and admin updates arrive inside the apps.',
-      foot_github:'GitHub', foot_discord:'Discord', foot_contact:'Contact', foot_privacy:'Privacy policy'
-    }};
+    const pairs = [
+      ['Экосистема','Ecosystem'],['Возможности','Features'],['Игры','Games'],['Разработчикам','For developers'],['Скачать','Download'],
+      ['Твой мир. Твоя игра. Твой лаунчер.','Your world. Your game. Your launcher.'],
+      ['Экосистема дистрибуции игр в РФ. Один установщик и лаунчер, одна панель и разработчик, удобная связь с пользователями — SAMOT держит всё сам.','A game distribution ecosystem. One installer and launcher, one panel for developers, convenient communication with users — SAMOT handles it all.'],
+      ['Скачать SAMOT Launcher','Download SAMOT Launcher'],['Я разработчик →','I am a developer →'],
+      ['Windows 10 и новее · бесплатно · скачать без лишних шагов','Windows 10+ · free · download with no extra steps'],
+      ['Что это','What is it'],['Экосистема SAMOT','The SAMOT ecosystem'],
+      ['Красивый клиент для игроков: несколько игр и программ в одном окне, новости прямо в приложении, баннеры новинок на главной.','A beautiful client for players: several games and apps in one window, news right in the app, new release banners on the home screen.'],
+      ['Автообновление себя и скачанных игр','Auto-updates for itself and downloaded games'],
+      ['Новости и баннеры проектов','Project news and banners'],['Несколько проектов в одном окне','Multiple projects in one window'],
+      ['Открыть на GitHub →','Open on GitHub →'],
+      ['Панель администрации и разработчика: проекты и роли, новости, баннеры, бан, аналитика, публикация обновлений одним кликом.','An admin and developer panel: projects and roles, news, banners, bans, analytics, one-click update publishing.'],
+      ['Без управления через SQL и базу','No SQL or database management needed'],
+      ['Публикация обновления одним кликом','One-click update publishing'],
+      ['Аналитика игроков и выгрузка CSV','Player analytics and CSV export'],
+      ['Утилита для разработчиков: собирает папку игры, считает файлы и манифест с SHA-256, собирает архив и публикует его в GitHub Release.','A developer utility: builds a game folder, calculates file hashes and a SHA-256 manifest, creates an archive and publishes it to a GitHub Release.'],
+      ['Готовит сборку игры под релиз','Prepares a game build for release'],
+      ['Автоопределяет точку входа (.exe)','Auto-detects entry point (.exe)'],
+      ['Портативный .exe, ~72 МБ','Portable .exe, ~72 MB'],['Скачать Packager →','Download Packager →'],
+      ['Почему SAMOT','Why SAMOT'],['Возможности под капотом','Features under the hood'],
+      ['Дельта-обновления','Delta updates'],['Скачиваются только изменённые файлы — после первой проверки SHA-256. Новые билды нужны как доработки всей экосистемы.','Only changed files are downloaded — after the first SHA-256 check. New builds are delivered as precise updates, not full re-downloads.'],
+      ['Проверка в один хеш','One-hash check'],['Быстрая проверка: сверяется манифест с файлами — загрузка продолжается с того же места, а не с нуля.','Fast verification: the manifest is compared with files — download resumes from the same place, not from zero.'],
+      ['Проверка целостности','Integrity verification'],['Хеши файлов сверяются по SHA-256; повреждённые и лишние файлы исправляются автоматически, точечно.','File hashes are checked by SHA-256; damaged and extra files are fixed automatically and precisely.'],
+      ['Новости внутри','News inside'],['Патчноуты, анонсы и баннеры прямо в лаунчере — игроки узнают о событиях ещё до запуска игры.','Patch notes, announcements and banners right in the launcher — players learn about events before launching the game.'],
+      ['Один клиент — много игр','One client — many games'],['SAMOT Launcher открывает все ваши проекты из одной библиотеки: проверенные и авторские, с единого аккаунта и профиля.','SAMOT Launcher opens all your projects from one library: verified and indie, with a single account and profile.'],
+      ['Прозрачность','Transparency'],['Открытый код, понятная и лёгкая схема — в отличие от конкурентов. Понятно, что, откуда и куда отправляется.','Open code, clear and lightweight design — unlike competitors. It is clear what is sent, where, and why.'],
+      ['Игры в SAMOT','Games in SAMOT'],['Наша собственная игра','Our own game'],
+      ['Мы делаем SAMOT не только для других. Здесь тоже появится собственная игра — её можно будет бесплатно установить через SAMOT Launcher, а обновления придут сами.','We are building SAMOT not only for others. Our own game will appear here too — it will be free to install via SAMOT Launcher, and updates will arrive automatically.'],
+      ['Уведомить о релизе','Notify me about release'],
+      ['Как дать игру в SAMOT — три шага','How to publish a game in SAMOT — three steps'],
+      ['1. Собрать билд','1. Build'],['Скачай <b>SAMOT Packager</b> → выбери папку игры → «Собрать релиз». Папка <code>game-dist</code> и манифест с хешами готовы.','Download <b>SAMOT Packager</b> → select the game folder → “Build release”. The <code>game-dist</code> folder and manifest with hashes are ready.'],
+      ['2. Залить на GitHub','2. Upload to GitHub'],['Приложи содержимое <code>game-dist</code> к релизу с тегом <code>vX.Y.Z</code> — это бесплатно в любом публичном репозитории.','Attach the contents of <code>game-dist</code> to a release with tag <code>vX.Y.Z</code> — free in any public repository.'],
+      ['3. Подключить проект','3. Connect the project'],['В админке → «🎮 Игра и обновления»: репозиторий, тег, вставь <code>manifest.json</code>. Игроки увидят билд по кнопке.','In admin panel → “🎮 Game & updates”: set repository, tag, paste <code>manifest.json</code>. Players will see the build button.'],
+      ['Бесплатно. Без модерации сторов. Подробности — в <a href="https://github.com/RevacholFrend/samot-admin">документации SAMOT Admin</a>.','Free. No store moderation. Details in <a href="https://github.com/RevacholFrend/samot-admin">SAMOT Admin documentation</a>.'],
+      ['Скачайте SAMOT','Download SAMOT'],['Для игроков','For players'],['Установщик для Windows · автообновления','Windows installer · auto-updates'],
+      ['Для разработчиков','For developers'],['Панель управления проектами и новостями','Project and news management panel'],
+      ['Сборка и публикация','Build & publish'],['Упаковка игры в манифест + архив','Package a game into manifest + archive'],
+      ['Все инструменты бесплатны. Windows 10+. Обновления лаунчера и админки приходят прямо внутри приложений.','All tools are free. Windows 10+. Launcher and admin updates arrive inside the apps.'],
+      ['Связаться','Contact'],['Политика конфиденциальности','Privacy policy']
+    ];
     function detect(){const l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ru']; return l.some(x=>String(x).toLowerCase().startsWith('ru'))?'ru':'en';}
     function pref(){try{return localStorage.getItem('samot_site_lang')||'system';}catch{return 'system';}}
     function lang(){const p=pref(); return (p==='ru'||p==='en')?p:detect();}
     function apply(){
       const L=lang(); document.documentElement.lang=L;
-      document.querySelectorAll('.lang-flag').forEach(b=>{ b.style.outline = (b.dataset.lang===L) ? '2px solid #d8b25c' : 'none'; b.style.opacity = (b.dataset.lang===L)?'1':'0.6'; });
-      document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(!el.dataset.ru) el.dataset.ru=el.innerHTML; if(L==='en' && D.en[k]) el.innerHTML=D.en[k]; else el.innerHTML=el.dataset.ru; });
+      document.querySelectorAll('.lang-flag').forEach(b=>{ const on=b.dataset.lang===L; b.style.outline=on?'2px solid #d8b25c':'none'; b.style.opacity=on?'1':'0.65'; });
+      // text-based swap
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+      const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n=>{ const t=n.nodeValue; if(!t || !t.trim()) return; const tr=t.trim(); if(!n._orig) n._orig=tr; const orig=n._orig; for(const [ru,en] of pairs){ if(orig===ru){ n.nodeValue=t.replace(orig, L==='en'?en:ru); return; } if(orig===en){ n.nodeValue=t.replace(orig, L==='en'?en:ru); return; } } });
+      // also swap innerHTML for elements containing <b>/<code>
+      document.querySelectorAll('[data-i18n], p, h3, a, span').forEach(el=>{
+        for(const [ru,en] of pairs){ if(el.innerHTML.trim()===ru || el.innerHTML.trim()===en){ el.innerHTML = (L==='en'?en:ru); break; } }
+      });
     }
     window.__samotLang={apply,set(v){try{localStorage.setItem('samot_site_lang',v);}catch{} apply();}};
     document.addEventListener('DOMContentLoaded',()=>{
@@ -351,5 +366,6 @@
     });
   })();
 </script>
+
 </body>
 </html>
